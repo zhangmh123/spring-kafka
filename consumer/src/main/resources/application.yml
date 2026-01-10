@@ -1,0 +1,18 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: consumer
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: my-consumer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Use JacksonJsonDeserializer for automatic Object conversion
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        # Crucial: Allow Spring to convert the JSON into your specific class
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: "com.demo.dto.User"
+        #spring.json.trusted.packages: "com.demo.dto"
