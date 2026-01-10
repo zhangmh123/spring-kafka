@@ -3,8 +3,8 @@ POST http://localhost:8080/api/send
 Content-Type: application/json
 
 {
-  "id": "5",
-  "name": "Long"
+  "id": "6",
+  "name": "Hugo"
 }
 
 ###

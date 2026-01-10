@@ -10,8 +10,12 @@ spring:
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       # Use JacksonJsonDeserializer for automatic Object conversion
-      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      #value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      # Set ErrorHandlingDeserializer as the primary class
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
+        # Tell ErrorHandlingDeserializer which class to actually use for decoding
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
         # Crucial: Allow Spring to convert the JSON into your specific class
         spring.json.trusted.packages: "*"
         spring.json.value.default.type: "com.demo.dto.User"
