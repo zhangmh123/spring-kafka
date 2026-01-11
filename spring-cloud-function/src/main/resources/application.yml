@@ -1,5 +1,8 @@
 spring:
   application:
     name: spring-cloud-function
+  cloud:
+    function:
+      definition: uppercase;greet # Specifies which bean to expose
 server:
   port: 8082

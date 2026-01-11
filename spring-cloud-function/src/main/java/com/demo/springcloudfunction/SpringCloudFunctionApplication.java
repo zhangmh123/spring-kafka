@@ -17,4 +17,13 @@ public class SpringCloudFunctionApplication {
     public Function<String, String> uppercase() {
         return value -> value.toUpperCase();
     }
+
+    // Data model using Java Record
+    public record UserRequest(String name) {}
+    public record UserResponse(String message) {}
+
+    @Bean
+    public Function<UserRequest, UserResponse> greet() {
+        return request -> new UserResponse("Hello, " + request.name() + "!");
+    }
 }
