@@ -3,13 +3,19 @@ spring:
     name: stream-consumer
   cloud:
     function:
-      definition: receiveMessage # Matches the @Bean name
+      definition: receiveMessage;receiveNotification;receiveNotification2 # Matches the @Bean name
     stream:
       bindings:
         # Naming convention: <functionName>-in-<index>
         receiveMessage-in-0:
           destination: my-topic
           group: user-service-group
+        receiveNotification-in-0:
+          destination: my-new-topic
+          group: notification-service-group
+        receiveNotification2-in-0:
+          destination: new-topic
+          group: notification2-service-group
       kafka:
         binder:
           brokers: localhost:9092

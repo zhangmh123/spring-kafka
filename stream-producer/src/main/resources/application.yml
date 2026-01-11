@@ -3,15 +3,21 @@ spring:
     name: stream-producer
   cloud:
     function:
-      definition: produceMessage
+      definition: produceMessage;produceNotification;produceNotification2
     stream:
       poller:
         # Fixed interval in milliseconds
-        fixed-delay: 5000
+        fixed-delay: 1000
 #        cron: "*/5 * * * * *"
       bindings:
         produceMessage-out-0:
           destination: my-topic
+          content-type: application/json
+        produceNotification-out-0:
+          destination: my-new-topic
+          content-type: text/plain
+        produceNotification2-out-0:
+          destination: new-topic
           content-type: application/json
       kafka:
         binder:
