@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: stream-consumer
+  cloud:
+    function:
+      definition: receiveMessage # Matches the @Bean name
+    stream:
+      bindings:
+        # Naming convention: <functionName>-in-<index>
+        receiveMessage-in-0:
+          destination: my-topic
+          group: user-service-group
+      kafka:
+        binder:
+          brokers: localhost:9092
