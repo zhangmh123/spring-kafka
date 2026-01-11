@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: stream-producer
+  cloud:
+    function:
+      definition: produceMessage
+    stream:
+      poller:
+        # Fixed interval in milliseconds
+        fixed-delay: 5000
+#        cron: "*/5 * * * * *"
+      bindings:
+        produceMessage-out-0:
+          destination: my-topic
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+
