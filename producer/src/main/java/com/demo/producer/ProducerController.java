@@ -20,7 +20,9 @@ public class ProducerController {
 
     @PostMapping("/send")
     public ResponseEntity<User> sendMessage(@RequestBody User user){
-        kafkaTemplate.send("my-topic", user.id(), user);
+        for (int i = 0; i < 100000; i++) {
+            kafkaTemplate.send("my-topic", "user-" + i, user);
+        }
         return ResponseEntity.ok(user);
     }
 }

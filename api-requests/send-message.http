@@ -4,7 +4,7 @@ POST http://localhost:8080/api/send
 Content-Type: application/json
 
 {
-  "id": "6",
+  "id": "1",
   "name": "Hugo"
 }
 
